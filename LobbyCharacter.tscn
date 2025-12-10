@@ -1,0 +1,103 @@
+[gd_scene load_steps=4 format=3 uid="uid://db1e1ge2nnfpn"]
+
+[ext_resource type="Script" uid="uid://cam5sfcs8ory5" path="res://lobby_character.gd" id="1_1ooqh"]
+[ext_resource type="PackedScene" uid="uid://caencn4kfaf8x" path="res://meshes/Animated Wizard.glb" id="1_b3hec"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_1ooqh"]
+properties/0/path = NodePath(".:player_name")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:player_color")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:position")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[node name="LobbyCharacter" type="Node3D"]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 0, 0)
+script = ExtResource("1_1ooqh")
+
+[node name="Mesh" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="Root Scene" parent="Mesh" instance=ExtResource("1_b3hec")]
+
+[node name="Skeleton3D" parent="Mesh/Root Scene/RootNode/CharacterArmature" index="0"]
+bones/1/rotation = Quaternion(5.8236005e-06, 0.70295197, 0.7112374, 5.8518985e-06)
+bones/2/position = Vector3(1.5071165e-05, 0.007845587, 0.00052660477)
+bones/2/rotation = Quaternion(-3.552703e-15, 1.1920933e-07, 5.5e-44, 1)
+bones/5/rotation = Quaternion(-0.06267116, -8.3069693e-07, -1.40007135e-08, 0.99803424)
+bones/6/rotation = Quaternion(-0.036250185, 6.775707e-07, -2.5175728e-09, 0.99934274)
+bones/7/rotation = Quaternion(5.3877076e-09, -0.0002754753, -1.364242e-12, 1)
+bones/9/rotation = Quaternion(0.5736992, 0.44941136, 0.5137075, -0.45277283)
+bones/10/rotation = Quaternion(-0.25967032, 0.21711263, -0.19342077, 0.9208811)
+bones/17/rotation = Quaternion(0.5736992, -0.4494114, -0.5137075, -0.4527729)
+bones/18/rotation = Quaternion(-0.2596704, -0.21711265, 0.19342078, 0.9208811)
+bones/21/rotation = Quaternion(-0.14578034, -2.6077032e-08, -4.0978193e-08, 0.989317)
+bones/22/rotation = Quaternion(1.11758716e-07, -3.9348382e-08, -3.7252896e-09, 1)
+bones/25/rotation = Quaternion(0.9954725, 0.00855838, -0.0009407636, 0.094659284)
+bones/26/rotation = Quaternion(0.20197842, 0.0020951908, 0.007814429, 0.97935665)
+bones/27/rotation = Quaternion(0.99547255, -0.008558473, 0.00094146933, 0.09465889)
+bones/28/rotation = Quaternion(0.20197761, -0.0020951717, -0.007814432, 0.97935677)
+bones/30/rotation = Quaternion(-6.1196356e-06, 0.70295197, 0.7112374, -5.559312e-06)
+
+[node name="Foot_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="0"]
+transform = Transform3D(-1, 3.4005006e-07, 1.6516718e-05, -5.3355615e-07, -0.9999313, -0.011717199, 1.6511598e-05, -0.011717319, 0.9999313, 0.0014455211, 0.00031619144, 0.00015573256)
+
+[node name="Abdomen" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="1"]
+transform = Transform3D(1, 2.7682745e-11, 1.0559754e-06, 1.0263777e-06, -0.23512459, -0.9719654, 2.482588e-07, 0.9719653, -0.23512454, -4.4686367e-06, 0.0006368747, 0.008548929)
+
+[node name="Head" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="2"]
+transform = Transform3D(0.99999976, 5.779368e-12, -0.0005502032, -0.0005497761, -0.03939576, -0.9992236, -2.1675662e-05, 0.99922365, -0.039395723, -4.4686367e-06, -0.00027802502, 0.014735228)
+
+[node name="UpperArm_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="3"]
+transform = Transform3D(0.08296425, 0.50712323, 0.85787106, -0.994906, 0.09161449, 0.042059693, -0.057263978, -0.85699034, 0.51214075, 0.0022367518, -0.00014394638, 0.012926953)
+
+[node name="Fist2_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="4"]
+transform = Transform3D(-0.42238706, -0.3981775, 0.8142749, -0.87968576, -0.036475703, -0.47415432, 0.21849862, -0.91658324, -0.33486423, 0.0032955958, -0.000832232, 0.0058881654)
+
+[node name="Thumb2_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="5"]
+transform = Transform3D(-0.004668087, -0.7650201, 0.6439894, -0.86772877, -0.3169812, -0.38284475, 0.49701634, -0.56059533, -0.66234994, 0.002933285, -0.0009400755, 0.0071818363)
+
+[node name="UpperArm_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="6"]
+transform = Transform3D(0.08296421, -0.5071235, -0.8578711, 0.99490607, 0.09161453, 0.04205969, 0.057263944, -0.85699046, 0.51214087, -0.0022367532, -0.00014394618, 0.012926953)
+
+[node name="Fist2_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="7"]
+transform = Transform3D(-0.42238727, 0.39817768, -0.8142755, 0.87968606, -0.0364756, -0.47415447, -0.21849877, -0.91658306, -0.33486456, -0.0032955972, -0.0008322319, 0.0058881664)
+
+[node name="Weapon_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="8"]
+transform = Transform3D(-0.4223873, 0.14637911, -0.89451796, 0.87968606, -0.17169325, -0.44347957, -0.21849886, -0.974215, -0.056246463, -0.0034867313, -0.0005516158, 0.006715321)
+
+[node name="Thumb2_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="9"]
+transform = Transform3D(-0.004668385, 0.76502043, -0.6439893, 0.8677288, -0.31698143, -0.38284463, -0.49701667, -0.5605952, -0.6623501, -0.002933287, -0.0009400756, 0.007181835)
+
+[node name="LowerLeg_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="10"]
+transform = Transform3D(0.9999989, 0.0012526297, 0.00021573693, -0.00048055896, 0.21546023, 0.9765087, 0.0011767119, -0.97651196, 0.2154637, 0.0014403564, -0.0006140483, 0.0041657565)
+
+[node name="LowerLeg_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="11"]
+transform = Transform3D(0.99999887, -0.0012526695, -0.00021570433, 0.00048053666, 0.21545966, 0.9765092, -0.0011767605, -0.976512, 0.21546286, -0.0014888989, -0.00061404525, 0.0041657556)
+
+[node name="PoleTarget_L" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="12"]
+transform = Transform3D(1, 5.6843415e-14, 7.1525596e-07, 7.1525585e-07, -1.1920928e-07, -1, 4.263258e-14, 1, -1.1920928e-07, 0.0014215101, -0.0067412253, 0.0050548194)
+
+[node name="Foot_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="13"]
+transform = Transform3D(-1, -2.1883443e-07, -1.6515296e-05, 4.123331e-07, -0.9999313, -0.011717199, -1.6511598e-05, -0.011717319, 0.9999313, -0.0014940632, 0.00031619146, 0.00015573256)
+
+[node name="PoleTarget_R" parent="Mesh/Root Scene/RootNode/CharacterArmature/Skeleton3D" index="14"]
+transform = Transform3D(1, 5.6843415e-14, -7.1525585e-07, -7.152556e-07, -1.1920928e-07, -1, -1.2789767e-13, 1, -1.1920928e-07, -0.001470052, -0.0067412243, 0.0050548194)
+
+[node name="AnimationPlayer" parent="Mesh/Root Scene" index="1"]
+autoplay = "CharacterArmature|Idle"
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 0, 2.4, 0)
+text = "Username"
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_1ooqh")
+
+[editable path="Mesh/Root Scene"]
